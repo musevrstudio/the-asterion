@@ -13,7 +13,7 @@ type SiteShellProps = {
 
 const practiceLinks = {
   en: [
-    "Story & Research",
+    "Research & Memory",
     "Film & Documentary",
     "Museums & Exhibitions",
     "Immersive & Interactive",
@@ -22,41 +22,39 @@ const practiceLinks = {
     "Production & Installation",
   ],
   tr: [
-    "Hikâye ve Araştırma",
+    "Araştırma ve Hafıza",
     "Film ve Belgesel",
     "Müze ve Sergi",
     "Immersif ve İnteraktif",
-    "Mekânsal Medya",
+    "Mekansal Medya",
     "Yaratıcı Teknoloji",
-    "Prodüksiyon ve Kurulum",
+    "Üretim ve Kurulum",
   ],
+};
+
+const footerCopy = {
+  en: {
+    descriptor: "A Cultural Practice",
+    support: "Research, original worlds, cultural memory and experience.",
+    invitation: "What needs to take form?",
+    rights: "Project titles, artworks, images, trademarks and institutional names remain the property of their respective rights holders.",
+    references:
+      "Historical references and legacy production credits describe past project context only; they do not imply current endorsement, partnership or affiliation unless explicitly stated.",
+  },
+  tr: {
+    descriptor: "Kültürel Bir Pratik",
+    support: "Araştırma, özgün dünyalar, kültürel hafıza ve deneyim.",
+    invitation: "Biçim alması gereken nedir?",
+    rights: "Proje adları, eserler, görseller, ticari markalar ve kurum adları ilgili hak sahiplerine aittir.",
+    references:
+      "Tarihsel referanslar ve geçmiş prodüksiyon kredileri yalnızca geçmiş proje bağlamını ifade eder; açıkça belirtilmediği sürece güncel onay, ortaklık veya kurumsal ilişki anlamına gelmez.",
+  },
 };
 
 export function SiteShell({ locale, active, alternateHref, children }: SiteShellProps) {
   const otherLocale = alternateLocale(locale);
   const year = new Date().getFullYear();
-  const footerText = {
-    descriptor:
-      locale === "en"
-        ? "Story Development, Museum Design & Production"
-        : "Hikâye Geliştirme, Müze Tasarımı ve Prodüksiyon",
-    support:
-      locale === "en"
-        ? "Films, museums, immersive environments and original worlds."
-        : "Filmler, müzeler, immersif ortamlar ve özgün dünyalar.",
-    invitation:
-      locale === "en"
-        ? "Have a story, space or archive that needs a new form?"
-        : "Yeni bir biçime ihtiyaç duyan bir hikâyeniz, mekânınız veya arşiviniz mi var?",
-    rights:
-      locale === "en"
-        ? "Project titles, artworks, images, trademarks and institutional names remain the property of their respective rights holders."
-        : "Proje adları, eserler, görseller, ticari markalar ve kurum adları ilgili hak sahiplerine aittir.",
-    references:
-      locale === "en"
-        ? "Historical references and legacy production credits describe past project context only; they do not imply current endorsement, partnership or affiliation unless explicitly stated."
-        : "Tarihsel referanslar ve geçmiş prodüksiyon kredileri yalnızca geçmiş proje bağlamını ifade eder; açıkça belirtilmediği sürece güncel onay, ortaklık veya kurumsal ilişki anlamına gelmez.",
-  };
+  const footerText = footerCopy[locale];
 
   return (
     <div className="asterion-shell" lang={locale}>
@@ -73,7 +71,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
             addressCountry: "TR",
           },
           description:
-            "An independent story development and production house working across films, museums, exhibitions, immersive environments and visual worlds.",
+            "An independent cultural practice working across research, original worlds, cultural memory and experience.",
         }}
       />
       <a
@@ -106,7 +104,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
               href={routePaths[locale].contact}
               className="border-b border-[#d7ff2f]/70 pb-1 text-sm text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]"
             >
-              {locale === "en" ? "Start a Project" : "Bir Proje Başlatalım"}
+              {locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}
             </Link>
             <Link
               href={alternateHref ?? routePaths[otherLocale][active]}
@@ -134,7 +132,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
                 </Link>
               ))}
               <Link href={routePaths[locale].contact} className="px-3 py-3 text-sm text-[#d7ff2f]">
-                {locale === "en" ? "Start a Project" : "Bir Proje Başlatalım"}
+                {locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}
               </Link>
               <Link href={alternateHref ?? routePaths[otherLocale][active]} className="px-3 py-3 text-sm text-[#d7ff2f]">
                 {otherLocale.toUpperCase()}

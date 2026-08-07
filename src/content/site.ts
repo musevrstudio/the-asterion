@@ -11,16 +11,16 @@ export const site = {
     tr: "İstanbul, Türkiye - uluslararası ölçekte çalışır",
   },
   descriptor: {
-    en: "Research, Authorship & Cultural Experience",
-    tr: "Araştırma, Yazarlık ve Kültürel Deneyim",
+    en: "A Cultural Practice",
+    tr: "Kültürel Bir Pratik",
   },
   statement: {
     en: "Original worlds, cultural memory and experience.",
     tr: "Özgün dünyalar, kültürel hafıza ve deneyim.",
   },
   support: {
-    en: "The Asterion is a cultural practice working through research, authorship, archive, experience and long-term world-building. Production is one form this practice can take.",
-    tr: "The Asterion; araştırma, yazarlık, arşiv, deneyim ve uzun soluklu dünya kurma üzerinden çalışan kültürel bir pratiktir. Prodüksiyon bu pratiğin alabileceği biçimlerden biridir.",
+    en: "The Asterion is an independent cultural practice working across research, original worlds, cultural memory and experience. Production is one of the forms this practice may take.",
+    tr: "The Asterion; araştırma, özgün dünyalar, kültürel hafıza ve deneyim üzerine çalışan bağımsız bir pratiktir. Üretim, bu pratiğin aldığı biçimlerden biridir.",
   },
   principle: {
     en: "Every form begins as a way of seeing.",
@@ -30,13 +30,13 @@ export const site = {
 
 export const metadataText = {
   en: {
-    title: "The Asterion - Research, Authorship & Cultural Experience",
+    title: "The Asterion - A Cultural Practice",
     description:
-      "The Asterion is a cultural practice for research, authorship, memory, experience and original worlds.",
+      "The Asterion is an independent cultural practice working across research, original worlds, cultural memory and experience.",
   },
   tr: {
-    title: "The Asterion - Araştırma, Yazarlık ve Kültürel Deneyim",
+    title: "The Asterion - Kültürel Bir Pratik",
     description:
-      "The Asterion; araştırma, yazarlık, hafıza, deneyim ve özgün dünyalar üzerine çalışan kültürel bir pratiktir.",
+      "The Asterion; araştırma, özgün dünyalar, kültürel hafıza ve deneyim üzerine çalışan bağımsız bir pratiktir.",
   },
 };

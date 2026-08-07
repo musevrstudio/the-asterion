@@ -9,7 +9,7 @@ const projectRecords: Project[] = [
     status: "ongoing",
     featured: true,
     categories: [
-      { en: "Original World", tr: "Özgün Dünya" },
+      { en: "Original / Ongoing", tr: "Özgün / Devam Eden" },
       { en: "Historical Aviation", tr: "Tarihsel Havacılık" },
       { en: "Immersive Experience", tr: "Immersif Deneyim" },
       { en: "Research Platform", tr: "Araştırma Platformu" },
@@ -306,13 +306,12 @@ const projectOrder = [
   "osman-hamdi-bey",
   "beyond-istanbul",
   "chefs-slice",
-  "water-reverie-vr",
   "orta-blueskyer-nft",
   "nowhere",
 ];
 
 export const projects = projectRecords
-  .filter((project) => project.slug !== "water-reverie-app")
+  .filter((project) => !["water-reverie-app", "water-reverie-vr"].includes(project.slug))
   .sort((first, second) => {
     const firstIndex = projectOrder.indexOf(first.slug);
     const secondIndex = projectOrder.indexOf(second.slug);

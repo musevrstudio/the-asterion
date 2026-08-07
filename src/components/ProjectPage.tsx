@@ -65,8 +65,8 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
           <h2 className="font-romie text-5xl text-[#f4f1ea]">{locale === "en" ? "Project" : "Proje"}</h2>
           <div className="grid gap-8 text-sm leading-7 text-[#a7a39b]">
             {project.context ? <TextBlock title={locale === "en" ? "Context" : "Bağlam"} body={project.context[locale]} /> : null}
-            {project.concept ? <TextBlock title={locale === "en" ? "Story and Form" : "Hikaye ve Biçim"} body={project.concept[locale]} /> : null}
-            {project.production ? <TextBlock title={locale === "en" ? "Production Language" : "Prodüksiyon Dili"} body={project.production[locale]} /> : null}
+            {project.concept ? <TextBlock title={locale === "en" ? "Concept and Form" : "Kavram ve Biçim"} body={project.concept[locale]} /> : null}
+            {project.production ? <TextBlock title={locale === "en" ? "Production Notes" : "Üretim Notları"} body={project.production[locale]} /> : null}
             {project.experience ? <TextBlock title={locale === "en" ? "Audience Experience" : "İzleyici Deneyimi"} body={project.experience[locale]} /> : null}
           </div>
         </section>

@@ -10,13 +10,13 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://theasterion.com"),
-  title: "The Asterion - Story Development & Production House",
+  title: "The Asterion - A Cultural Practice",
   description:
-    "The Asterion is an independent production house developing original stories, films, documentaries, museum experiences and visual worlds.",
+    "The Asterion is an independent cultural practice working across research, original worlds, cultural memory and experience.",
   openGraph: {
-    title: "The Asterion - Story Development & Production House",
+    title: "The Asterion - A Cultural Practice",
     description:
-      "Original stories, films, documentaries, museum experiences and visual worlds.",
+      "Research, original worlds, cultural memory and experience.",
     url: "https://theasterion.com",
     siteName: "The Asterion",
     locale: "en_US",

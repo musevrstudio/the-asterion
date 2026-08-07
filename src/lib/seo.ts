@@ -9,7 +9,7 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
     tr: metadataText.tr.title,
   },
   work: {
-    en: "Works | The Asterion",
+    en: "Work | The Asterion",
     tr: "İşler | The Asterion",
   },
   originals: {
@@ -17,15 +17,15 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
     tr: "Özgün Projeler | The Asterion",
   },
   production: {
-    en: "Practice | The Asterion",
-    tr: "Pratik | The Asterion",
+    en: "Capabilities | The Asterion",
+    tr: "Yetkinlikler | The Asterion",
   },
   studio: {
-    en: "About | The Asterion",
-    tr: "Hakkında | The Asterion",
+    en: "Studio | The Asterion",
+    tr: "Stüdyo | The Asterion",
   },
   journal: {
-    en: "Notes | The Asterion",
+    en: "Journal | The Asterion",
     tr: "Notlar | The Asterion",
   },
   contact: {
@@ -40,8 +40,8 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
 
 const pageDescriptions: Record<RouteKey, Record<Locale, string>> = {
   home: {
-    en: "The Asterion is a cultural practice for research, authorship, memory, experience, Archive Wall systems, Asterion Presence and original worlds.",
-    tr: "The Asterion; araştırma, yazarlık, hafıza, deneyim, Archive Wall sistemleri, Asterion Presence ve özgün dünyalar üzerine çalışan kültürel bir pratiktir.",
+    en: "The Asterion is an independent cultural practice working across research, original worlds, cultural memory, Archive Wall, Asterion Presence and experience.",
+    tr: "The Asterion; araştırma, özgün dünyalar, kültürel hafıza, Archive Wall, Asterion Presence ve deneyim üzerine çalışan bağımsız bir pratiktir.",
   },
   work: {
     en: metadataText.en.description,
@@ -52,8 +52,8 @@ const pageDescriptions: Record<RouteKey, Record<Locale, string>> = {
     tr: metadataText.tr.description,
   },
   production: {
-    en: "A practice spanning research, authorship, archive systems, cultural experience, Asterion Presence, spatial media and long-term world-building.",
-    tr: "Araştırma, yazarlık, arşiv sistemleri, kültürel deneyim, Asterion Presence, mekansal medya ve uzun soluklu dünya kurma alanlarına yayılan pratik.",
+    en: "Capabilities across research, archive interpretation, cultural experience, Asterion Presence, spatial media, film and visual systems.",
+    tr: "Araştırma, arşiv yorumlama, kültürel deneyim, Asterion Presence, mekansal medya, film ve görsel sistemler alanlarında yetkinlikler.",
   },
   studio: {
     en: metadataText.en.description,

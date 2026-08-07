@@ -26,7 +26,7 @@ export function WorkIndex({ locale }: { locale: Locale }) {
               <MediaBlock media={project.heroMedia} locale={locale} className="min-h-64" />
               <div>
                 <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">
-                  {project.featured ? (locale === "en" ? "Original World" : "Özgün Dünya") : divisions[project.division].name}
+                  {project.featured ? (locale === "en" ? "Original / Ongoing" : "Özgün / Devam Eden") : divisions[project.division].name}
                 </p>
                 <h2 className="mt-4 font-romie text-5xl text-[#f4f1ea]">{project.displayTitle?.[locale] ?? project.title}</h2>
                 <p className="mt-4 max-w-3xl text-sm leading-7 text-[#a7a39b]">{project.summary[locale]}</p>
@@ -52,12 +52,12 @@ export function OriginalsPage({ locale }: { locale: Locale }) {
         locale={locale}
         eyebrow="The Asterion Originals"
         title={locale === "en" ? "Original worlds with the capacity to move across forms." : "Farklı biçimlere açılabilen özgün dünyalar."}
-        body={locale === "en" ? "Originals is where authored intellectual properties are developed through research, writing, visual world-building and long-term cultural strategy." : "Originals; yazarlıklı fikri mülkiyetlerin araştırma, yazım, görsel dünya kurma ve uzun vadeli kültürel stratejiyle geliştirildiği alandır."}
+        body={locale === "en" ? "Originals is where authored intellectual properties are developed through research, writing, visual world-building and long-term cultural strategy." : "Originals; özgün fikri mülkiyetlerin araştırma, yazım, görsel dünya kurma ve uzun vadeli kültürel stratejiyle geliştirildiği alandır."}
       />
       <section className="page-wrap grid gap-10 pb-20 lg:grid-cols-2">
         <MediaBlock media={original.heroMedia} locale={locale} className="min-h-[30rem]" />
         <div>
-          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Ongoing Original World" : "Devam Eden Özgün Dünya"}</p>
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Original / Ongoing" : "Özgün / Devam Eden"}</p>
           <h2 className="mt-4 font-romie text-7xl text-[#f4f1ea]">{original.title}</h2>
           <p className="mt-6 text-sm leading-7 text-[#a7a39b]">{original.summary[locale]}</p>
           {original.externalUrl ? (
@@ -73,19 +73,78 @@ export function OriginalsPage({ locale }: { locale: Locale }) {
 
 export function ProductionPage({ locale }: { locale: Locale }) {
   const practices = [
-    { title: { en: "Research & Authorship", tr: "Araştırma ve Yazarlık" }, body: { en: "Research, writing, interpretation, treatments, archive work and authorship for long-term cultural work.", tr: "Uzun soluklu kültürel işler için araştırma, yazım, yorumlama, tretman, arşiv çalışması ve yazarlık." } },
-    { title: { en: "Film & Documentary", tr: "Film ve Belgesel" }, body: { en: "Documentary inquiry, film direction, artist films, interviews, visual essays and cinematic forms shaped by the subject.", tr: "Konu tarafından şekillenen belgesel araştırma, film yönetimi, sanatçı filmleri, röportajlar, görsel denemeler ve sinematik biçimler." } },
-    { title: { en: "Museum & Exhibition", tr: "Müze ve Sergi" }, body: { en: "Museum concepts, exhibition interpretation, visitor journeys, archive reading and cultural heritage experiences.", tr: "Müze konseptleri, sergi yorumlama, ziyaretçi yolculukları, arşiv okuması ve kültürel miras deneyimleri." } },
-    { title: { en: "Archive Wall", tr: "Arşiv Duvarı" }, body: { en: "Archive interpretation, curation and interactive LED wall systems for museums, institutions and cultural memory projects.", tr: "Müzeler, kurumlar ve kültürel hafıza projeleri için arşiv yorumlama, kürasyon ve interaktif LED wall sistemleri." } },
-    { title: { en: "Asterion Presence", tr: "Asterion Presence" }, body: { en: "Life-scale digital figures for museums, exhibitions, brands and public spaces, shaped through research, character direction, performance, system integration and installation.", tr: "Müzeler, sergiler, markalar ve kamusal alanlar için araştırma, karakter yönetimi, performans, sistem entegrasyonu ve kurulumla şekillenen insan ölçeğinde dijital figürler." } },
-    { title: { en: "Visual Systems", tr: "Görsel Sistemler" }, body: { en: "Creative direction, art direction, moving image, motion design, 3D, animation and post-production when the work requires them.", tr: "İşin gerektirdiği yerde yaratıcı yönetim, sanat yönetimi, hareketli görüntü, motion design, 3D, animasyon ve post-prodüksiyon." } },
-    { title: { en: "Spatial & Interactive", tr: "Mekansal ve Etkileşimli" }, body: { en: "Spatial media, interactive environments, real-time cinematics and immersive installations shaped around meaning and participation.", tr: "Anlam ve katılım etrafında şekillenen mekansal medya, etkileşimli ortamlar, gerçek zamanlı sinematikler ve immersif enstalasyonlar." } },
+    {
+      title: { en: "Research & Interpretation", tr: "Araştırma ve Yorum" },
+      body: {
+        en: "Research, writing, interpretation, treatments and archive work for long-term cultural projects.",
+        tr: "Uzun soluklu kültürel işler için araştırma, yazım, yorumlama, tretman ve arşiv çalışması.",
+      },
+    },
+    {
+      title: { en: "Film & Documentary", tr: "Film ve Belgesel" },
+      body: {
+        en: "Documentary inquiry, film direction, artist films, interviews, visual essays and cinematic forms shaped by the subject.",
+        tr: "Konu tarafından şekillenen belgesel araştırma, film yönetimi, sanatçı filmleri, röportajlar, görsel denemeler ve sinematik biçimler.",
+      },
+    },
+    {
+      title: { en: "Museum & Exhibition", tr: "Müze ve Sergi" },
+      body: {
+        en: "Museum concepts, exhibition interpretation, visitor journeys, archive reading and cultural heritage experiences.",
+        tr: "Müze konseptleri, sergi yorumlama, ziyaretçi yolculukları, arşiv okuması ve kültürel miras deneyimleri.",
+      },
+    },
+    {
+      title: { en: "Archive Wall", tr: "Arşiv Duvarı" },
+      body: {
+        en: "Archive interpretation, curation and interactive LED wall systems for museums, institutions and cultural memory projects.",
+        tr: "Müzeler, kurumlar ve kültürel hafıza projeleri için arşiv yorumlama, kürasyon ve interaktif LED wall sistemleri.",
+      },
+    },
+    {
+      title: { en: "Asterion Presence", tr: "Asterion Presence" },
+      body: {
+        en: "Life-scale digital figures for museums, exhibitions, brands and public spaces, shaped through research, character direction, performance, system integration and installation.",
+        tr: "Müzeler, sergiler, markalar ve kamusal alanlar için araştırma, karakter yönetimi, performans, sistem entegrasyonu ve kurulumla şekillenen insan ölçeğinde dijital figürler.",
+      },
+    },
+    {
+      title: { en: "Visual Systems", tr: "Görsel Sistemler" },
+      body: {
+        en: "Creative direction, art direction, moving image, motion design, 3D, animation and post-production when the work requires them.",
+        tr: "İşin gerektirdiği yerde yaratıcı yönetim, sanat yönetimi, hareketli görüntü, motion design, 3D, animasyon ve post-prodüksiyon.",
+      },
+    },
+    {
+      title: { en: "Spatial & Interactive", tr: "Mekansal ve Etkileşimli" },
+      body: {
+        en: "Spatial media, interactive environments, real-time cinematics and immersive installations shaped around meaning and participation.",
+        tr: "Anlam ve katılım etrafında şekillenen mekansal medya, etkileşimli ortamlar, gerçek zamanlı sinematikler ve immersif enstalasyonlar.",
+      },
+    },
   ];
+
   return (
     <SiteShell locale={locale} active="production" alternateHref={routePaths[locale === "en" ? "tr" : "en"].production}>
-      <PageHeader locale={locale} eyebrow={locale === "en" ? "Practice" : "Pratik"} title={locale === "en" ? "A practice for research, authorship, memory and cultural experience." : "Araştırma, yazarlık, hafıza ve kültürel deneyim için bir pratik."} body={locale === "en" ? "Production remains one capability among research, authorship, archive interpretation, spatial experience, visual systems and public presentation." : "Prodüksiyon; araştırma, yazarlık, arşiv yorumlama, mekansal deneyim, görsel sistemler ve kamusal sunum arasındaki yetkinliklerden biridir."} />
-      <section className="page-wrap grid gap-px border fine-rule pb-20 md:grid-cols-2">{practices.map((practice) => (<article key={practice.title.en} className="bg-[#111317] p-7"><h2 className="font-romie text-4xl text-[#f4f1ea]">{practice.title[locale]}</h2><p className="mt-5 text-sm leading-7 text-[#a7a39b]">{practice.body[locale]}</p></article>))}</section>
-      <section className="page-wrap pb-20 text-sm leading-7 text-[#a7a39b]">{locale === "en" ? "Each method is chosen for the subject, the site and the audience, not as a fixed service package." : "Her yöntem sabit bir hizmet paketi olarak değil; konuya, mekana ve izleyiciye göre seçilir."}</section>
+      <PageHeader
+        locale={locale}
+        eyebrow={locale === "en" ? "Capabilities" : "Yetkinlikler"}
+        title={locale === "en" ? "Capabilities held inside a cultural practice." : "Kültürel bir pratiğin içindeki yetkinlikler."}
+        body={locale === "en" ? "Research, archive interpretation, film, spatial experience, visual systems and public presentation are used according to the needs of each work." : "Araştırma, arşiv yorumlama, film, mekansal deneyim, görsel sistemler ve kamusal sunum her işin ihtiyacına göre kullanılır."}
+      />
+      <section className="page-wrap grid gap-px border fine-rule pb-20 md:grid-cols-2">
+        {practices.map((practice) => (
+          <article key={practice.title.en} className="bg-[#111317] p-7">
+            <h2 className="font-romie text-4xl text-[#f4f1ea]">{practice.title[locale]}</h2>
+            <p className="mt-5 text-sm leading-7 text-[#a7a39b]">{practice.body[locale]}</p>
+          </article>
+        ))}
+      </section>
+      <section className="page-wrap pb-20 text-sm leading-7 text-[#a7a39b]">
+        {locale === "en"
+          ? "Each method is chosen for the subject, the site and the audience, not as a fixed service package."
+          : "Her yöntem sabit bir hizmet paketi olarak değil; konuya, mekana ve izleyiciye göre seçilir."}
+      </section>
     </SiteShell>
   );
 }
@@ -93,8 +152,43 @@ export function ProductionPage({ locale }: { locale: Locale }) {
 export function StudioPage({ locale }: { locale: Locale }) {
   return (
     <SiteShell locale={locale} active="studio" alternateHref={routePaths[locale === "en" ? "tr" : "en"].studio}>
-      <PageHeader locale={locale} eyebrow={locale === "en" ? "About" : "Hakkında"} title={locale === "en" ? "A cultural practice for forms of research, memory and experience." : "Araştırma, hafıza ve deneyim biçimleri için kültürel bir pratik."} body={locale === "en" ? "The Asterion works through research, authorship, archives, cultural experience, original intellectual properties and visual systems." : "The Asterion; araştırma, yazarlık, arşivler, kültürel deneyim, özgün fikri mülkiyetler ve görsel sistemler üzerinden çalışır."} />
-      <section className="page-wrap grid gap-10 pb-20 md:grid-cols-2"><div className="text-sm leading-7 text-[#a7a39b]"><p>{locale === "en" ? "The practice brings together research, writing, visual direction, archive interpretation, moving image and spatial experience." : "Pratik; araştırmayı, yazımı, görsel yönetimi, arşiv yorumlamayı, hareketli görüntüyü ve mekansal deneyimi bir araya getirir."}</p><p className="mt-5">{locale === "en" ? "Projects are developed through purpose-built teams of filmmakers, designers, researchers, writers, developers, artists, architects and production specialists." : "Projeler; film yapımcıları, tasarımcılar, araştırmacılar, yazarlar, yazılımcılar, sanatçılar, mimarlar ve prodüksiyon uzmanlarından oluşan projeye özel ekiplerle geliştirilir."}</p></div><aside className="border fine-rule p-7"><p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Direction" : "Yön"}</p><h2 className="mt-4 font-romie text-4xl text-[#f4f1ea]">{locale === "en" ? "Research, authorship and public form" : "Araştırma, yazarlık ve kamusal biçim"}</h2><p className="mt-5 text-sm leading-7 text-[#a7a39b]">{locale === "en" ? "The work is shaped by cultural memory, visual culture, philosophical and historical research, narrative development and multidisciplinary making." : "İşler; kültürel hafıza, görsel kültür, felsefi ve tarihsel araştırma, anlatı geliştirme ve disiplinlerarası üretimle şekillenir."}</p><Link href={locale === "en" ? "/en/studio/selected-history" : "/tr/studyo/secili-gecmis"} className="mt-6 inline-block border-b border-[#d7ff2f] pb-1 text-sm text-[#e9e5dc]">{locale === "en" ? "Selected history" : "Seçili geçmiş"}</Link></aside></section>
+      <PageHeader
+        locale={locale}
+        eyebrow={locale === "en" ? "Studio" : "Stüdyo"}
+        title={locale === "en" ? "An independent cultural practice." : "Bağımsız bir kültürel pratik."}
+        body={locale === "en" ? "The Asterion works through research, archives, cultural experience, original intellectual properties and visual systems." : "The Asterion; araştırma, arşivler, kültürel deneyim, özgün fikri mülkiyetler ve görsel sistemler üzerinden çalışır."}
+      />
+      <section className="page-wrap grid gap-10 pb-20 md:grid-cols-2">
+        <div className="text-sm leading-7 text-[#a7a39b]">
+          <p>
+            {locale === "en"
+              ? "The practice brings together research, writing, visual direction, archive interpretation, moving image and spatial experience."
+              : "Pratik; araştırmayı, yazımı, görsel yönetimi, arşiv yorumlamayı, hareketli görüntüyü ve mekansal deneyimi bir araya getirir."}
+          </p>
+          <p className="mt-5">
+            {locale === "en"
+              ? "Projects are developed through purpose-built teams of filmmakers, designers, researchers, writers, developers, artists, architects and production specialists."
+              : "Projeler; film yapımcıları, tasarımcılar, araştırmacılar, yazarlar, yazılımcılar, sanatçılar, mimarlar ve prodüksiyon uzmanlarından oluşan projeye özel ekiplerle geliştirilir."}
+          </p>
+        </div>
+        <aside className="border fine-rule p-7">
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Direction" : "Yön"}</p>
+          <h2 className="mt-4 font-romie text-4xl text-[#f4f1ea]">
+            {locale === "en" ? "Research, memory and public form" : "Araştırma, hafıza ve kamusal biçim"}
+          </h2>
+          <p className="mt-5 text-sm leading-7 text-[#a7a39b]">
+            {locale === "en"
+              ? "The work is shaped by cultural memory, visual culture, philosophical and historical research, narrative development and multidisciplinary making."
+              : "İşler; kültürel hafıza, görsel kültür, felsefi ve tarihsel araştırma, anlatı geliştirme ve disiplinlerarası üretimle şekillenir."}
+          </p>
+          <Link
+            href={locale === "en" ? "/en/studio/selected-history" : "/tr/studyo/secili-gecmis"}
+            className="mt-6 inline-block border-b border-[#d7ff2f] pb-1 text-sm text-[#e9e5dc]"
+          >
+            {locale === "en" ? "Selected history" : "Seçili geçmiş"}
+          </Link>
+        </aside>
+      </section>
     </SiteShell>
   );
 }

@@ -37,7 +37,7 @@ export function MediaBlock({ media, locale, label, className = "" }: MediaBlockP
         ) : null}
       </div>
       <figcaption className="media-caption">
-        <span>{label ?? media.caption?.[locale] ?? (locale === "en" ? "Production archive" : "Prodüksiyon arşivi")}</span>
+        <span>{label ?? media.caption?.[locale] ?? (locale === "en" ? "Project archive" : "Proje arşivi")}</span>
       </figcaption>
     </figure>
   );

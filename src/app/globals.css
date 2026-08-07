@@ -374,18 +374,19 @@ h3 {
 }
 
 .presence-frame {
-  aspect-ratio: 4 / 5;
-  width: min(100%, 38rem);
+  aspect-ratio: 0.59;
+  width: min(100%, 31rem);
   margin-left: auto;
   isolation: isolate;
+  border: 0;
   background: transparent;
 }
 
 .presence-image {
   height: 100%;
   width: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: 52% 50%;
   filter: saturate(0.96) contrast(1.04) brightness(0.96);
 }
 

@@ -18,16 +18,16 @@ const practice = {
     ["Moving Image & Spatial Media", "Film, spatial media, animation and visual systems used when the work requires them."],
   ],
   tr: [
-    ["Araştırma & Yazarlık", "Uzun soluklu kültürel işler için araştırma, yazım, yorumlama ve yazarlık."],
+    ["Araştırma & Yorum", "Uzun soluklu kültürel işler için araştırma, yazım ve yorumlama."],
     ["Kültürel Deneyim", "Anlam ve katılım etrafında şekillenen müzeler, sergiler, arşivler ve kamusal ortamlar."],
-    ["Özgün Dünyalar", "Araştırma, sinema, sergi, yayın ve etkileşimli biçimler arasında gelişen yazarlıklı fikri mülkiyetler."],
+    ["Özgün Dünyalar", "Araştırma, sinema, sergi, yayın ve etkileşimli biçimler arasında gelişen fikri mülkiyetler."],
     ["Hareketli Görüntü & Mekansal Medya", "İşin gerektirdiği yerde kullanılan film, mekansal medya, animasyon ve görsel sistemler."],
   ],
 };
 
 const method = {
   en: ["Research", "Authorship", "World-building", "Form", "Public Experience"],
-  tr: ["Araştırma", "Yazarlık", "Dünya Kurma", "Biçim", "Kamusal Deneyim"],
+  tr: ["Araştırma", "Yorumlama", "Dünya Kurma", "Biçim", "Kamusal Deneyim"],
 };
 
 const archiveWall = {
@@ -37,8 +37,8 @@ const archiveWall = {
     tr: "Arşiv, hafıza ve katılım için yaşayan bir yüzey.",
   },
   body: {
-    en: "Archive Wall is the first expression of an Asterion product ecosystem: a way to turn documents, images, video and sound into searchable, participatory cultural environments.",
-    tr: "Archive Wall, Asterion ürün ekosisteminin ilk ifadesidir: belge, görüntü, video ve sesi aranabilir, katılımcı kültürel ortamlara dönüştüren bir yapı.",
+    en: "Asterion Archive Wall is a developing system for turning documents, images, video and sound into searchable, participatory cultural environments.",
+    tr: "Asterion Archive Wall; belge, görüntü, video ve sesi aranabilir, katılımcı kültürel ortamlara dönüştürmek için gelişen bir sistemdir.",
   },
   tags: {
     en: ["Archive", "Memory", "Participation"],
@@ -52,6 +52,11 @@ const archiveWall = {
     en: "Asterion Archive Wall interactive digital archive experience",
     tr: "Asterion Archive Wall interaktif dijital arşiv deneyimi",
   },
+};
+
+const homeEyebrow = {
+  en: "A Cultural Practice",
+  tr: "ARAŞTIRMA · KÜLTÜREL HAFIZA · DENEYİM",
 };
 
 const presence = {
@@ -86,7 +91,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="cinematic-panel border-b fine-rule">
         <div className="page-wrap relative grid min-h-[calc(100vh-5rem)] items-end gap-12 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-24">
           <div className="relative z-10 max-w-4xl">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#d7ff2f]">{site.descriptor[locale]}</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#d7ff2f]">{homeEyebrow[locale]}</p>
             <h1 className="mt-8 font-romie text-[clamp(3.1rem,7.8vw,7.9rem)] leading-[0.9] text-[#f4f1ea]">
               {site.statement[locale]}
             </h1>
@@ -162,7 +167,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </Link>
             </div>
             <figure className="presence-media">
-              <div className="presence-frame relative overflow-hidden border fine-rule">
+              <div className="presence-frame relative overflow-hidden">
                 <Image
                   src="/media/asterion-presence-v3.png"
                   alt={presence.alt[locale]}
@@ -215,7 +220,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </a>
           </div>
         </div>
-        <MediaBlock media={featuredProject.heroMedia} locale={locale} className="min-h-[32rem]" label="NU.D38 / development world" />
+        <MediaBlock media={featuredProject.heroMedia} locale={locale} className="min-h-[32rem]" label={locale === "en" ? "NU.D38 / Original / Ongoing" : "NU.D38 / Özgün / Devam Eden"} />
       </section>
 
       <section className="border-y fine-rule bg-[#0d0f12] py-20">
