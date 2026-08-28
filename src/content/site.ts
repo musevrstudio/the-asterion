@@ -15,8 +15,8 @@ export const site = {
     tr: "Kültürel Bir Pratik",
   },
   statement: {
-    en: "Where culture takes public form.",
-    tr: "Kültürün kamusal biçim aldığı yer.",
+    en: "Where culture becomes experience.",
+    tr: "Kültürün deneyime dönüştüğü yer.",
   },
   support: {
     en: "The Asterion is an independent cultural practice helping cultural institutions, destinations and learning programs turn heritage, memory and knowledge into meaningful public experiences.",
