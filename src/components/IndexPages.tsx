@@ -87,6 +87,12 @@ export function AudiencePage({ locale, audience }: { locale: Locale; audience: A
       <section className="page-wrap grid gap-10 pb-20 lg:grid-cols-[0.85fr_1.15fr]">
         <aside className="border fine-rule p-7">
           <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">
+            {locale === "en" ? "Advisory" : "Danışmanlık"}
+          </p>
+          <h2 className="mt-4 font-romie text-4xl leading-none text-[#f4f1ea]">{content.advisoryTitle[locale]}</h2>
+          <p className="mt-5 text-sm leading-7 text-[#a7a39b]">{content.advisoryBody[locale]}</p>
+          <div className="my-7 border-t fine-rule" />
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">
             {locale === "en" ? "Pilot logic" : "Pilot mantığı"}
           </p>
           <h2 className="mt-4 font-romie text-4xl leading-none text-[#f4f1ea]">{content.outcome[locale]}</h2>
@@ -109,6 +115,12 @@ export function AudiencePage({ locale, audience }: { locale: Locale; audience: A
               </article>
             ))}
           </div>
+          <Link
+            href={locale === "en" ? "/en/studio/selected-history" : "/tr/studyo/secili-gecmis"}
+            className="mt-7 inline-block text-sm text-[#e9e5dc] underline decoration-[#d7ff2f] underline-offset-8"
+          >
+            {locale === "en" ? "View selected institutional history" : "Seçili kurumsal geçmişi incele"}
+          </Link>
         </div>
       </section>
     </SiteShell>
@@ -117,6 +129,13 @@ export function AudiencePage({ locale, audience }: { locale: Locale; audience: A
 
 export function ProductionPage({ locale }: { locale: Locale }) {
   const practices = [
+    {
+      title: { en: "Institutional Advisory", tr: "Kurumsal Danışmanlık" },
+      body: {
+        en: "Cultural positioning, research framing, archive strategy, visitor experience direction and pilot planning for institutions, destinations and learning programs.",
+        tr: "Kurumlar, destinasyonlar ve öğrenme programları için kültürel konumlandırma, araştırma çerçevesi, arşiv stratejisi, ziyaretçi deneyimi yönlendirmesi ve pilot planlama.",
+      },
+    },
     {
       title: { en: "Research & Interpretation", tr: "Araştırma ve Yorum" },
       body: {
@@ -249,10 +268,10 @@ export function JournalPage({ locale, alternateHref }: { locale: Locale; alterna
 }
 
 export function ContactPage({ locale }: { locale: Locale }) {
-  const projectTypes = locale === "en" ? ["Original World", "Research Direction", "Archive or Memory Work", "Museum or Exhibition", "Cultural Experience", "Film or Documentary", "Asterion Presence", "Archive Wall", "Other"] : ["Özgün Dünya", "Araştırma Yönü", "Arşiv veya Hafıza Çalışması", "Müze veya Sergi", "Kültürel Deneyim", "Film veya Belgesel", "Asterion Presence", "Archive Wall", "Diğer"];
+  const projectTypes = locale === "en" ? ["Institutional Advisory", "Original World", "Research Direction", "Archive or Memory Work", "Museum or Exhibition", "Cultural Experience", "Film or Documentary", "Asterion Presence", "Archive Wall", "Other"] : ["Kurumsal Danışmanlık", "Özgün Dünya", "Araştırma Yönü", "Arşiv veya Hafıza Çalışması", "Müze veya Sergi", "Kültürel Deneyim", "Film veya Belgesel", "Asterion Presence", "Archive Wall", "Diğer"];
   return (
     <SiteShell locale={locale} active="contact" alternateHref={routePaths[locale === "en" ? "tr" : "en"].contact}>
-      <PageHeader locale={locale} eyebrow={locale === "en" ? "Contact" : "İletişim"} title={locale === "en" ? "Begin with what needs to take form." : "Biçim alması gereken yerden başlayalım."} body={locale === "en" ? "For research directions, archives, cultural subjects, original worlds and public experiences, write with the first contours of the work." : "Araştırma yönleri, arşivler, kültürel konular, özgün dünyalar ve kamusal deneyimler için işin ilk çerçevesiyle bize yazabilirsiniz."} />
+      <PageHeader locale={locale} eyebrow={locale === "en" ? "Contact" : "İletişim"} title={locale === "en" ? "Begin with what needs to take form." : "Biçim alması gereken yerden başlayalım."} body={locale === "en" ? "For advisory, research directions, archives, cultural subjects, original worlds and public experiences, write with the first contours of the work." : "Danışmanlık, araştırma yönleri, arşivler, kültürel konular, özgün dünyalar ve kamusal deneyimler için işin ilk çerçevesiyle bize yazabilirsiniz."} />
       <section className="page-wrap grid gap-10 pb-20 lg:grid-cols-[0.75fr_1.25fr]"><div className="text-sm leading-7 text-[#a7a39b]"><p><a href={"mailto:" + site.email} className="text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]">{site.email}</a></p><p><a href="tel:+905323902000" className="transition-colors hover:text-[#e9e5dc]">{site.phone}</a></p><p>{site.location[locale]}</p></div><form className="grid gap-4" action={"mailto:" + site.email} method="post"><Input label={locale === "en" ? "Name" : "Ad"} /><Input label={locale === "en" ? "Institution or Company" : "Kurum veya Şirket"} /><Input label="Email" type="email" /><label className="grid gap-2 text-sm text-[#a7a39b]">{locale === "en" ? "Work Type" : "İş Türü"}<select className="border fine-rule bg-[#111317] px-4 py-3 text-[#e9e5dc]">{projectTypes.map((type) => (<option key={type}>{type}</option>))}</select></label><Input label={locale === "en" ? "Stage" : "Aşama"} /><Input label={locale === "en" ? "Estimated Timeline" : "Tahmini Zamanlama"} /><Input label={locale === "en" ? "Estimated Budget Range" : "Tahmini Bütçe Aralığı"} /><label className="grid gap-2 text-sm text-[#a7a39b]">{locale === "en" ? "Message" : "Mesaj"}<textarea className="min-h-40 border fine-rule bg-[#111317] px-4 py-3 text-[#e9e5dc]" /></label><Input label={locale === "en" ? "Reference Link" : "Referans Link"} /><button className="lime-cta justify-self-start px-5 py-3 text-sm" style={{ color: "#090a0c" }} type="submit">{locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}</button></form></section>
     </SiteShell>
   );

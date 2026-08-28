@@ -6,6 +6,8 @@ export type AudiencePageContent = {
   eyebrow: LocalizedText;
   title: LocalizedText;
   body: LocalizedText;
+  advisoryTitle: LocalizedText;
+  advisoryBody: LocalizedText;
   pointsTitle: LocalizedText;
   points: LocalizedText[];
   outcome: LocalizedText;
@@ -30,6 +32,14 @@ export const audiencePages: Record<AudienceKey, AudiencePageContent> = {
       en: "The Asterion helps cultural institutions transform archives, collections, research and public programs into meaningful visitor experiences.",
       tr: "The Asterion; kültür kurumlarının arşivleri, koleksiyonları, araştırmaları ve kamusal programları anlamlı ziyaretçi deneyimlerine dönüştürmesine yardımcı olur.",
     },
+    advisoryTitle: {
+      en: "Advisory for cultural institutions",
+      tr: "Kültür kurumları için danışmanlık",
+    },
+    advisoryBody: {
+      en: "Research framing, archive strategy, visitor experience direction and pilot planning for institutions preparing a public cultural experience.",
+      tr: "Kamusal bir kültürel deneyim hazırlayan kurumlar için araştırma çerçevesi, arşiv stratejisi, ziyaretçi deneyimi yönlendirmesi ve pilot planlama.",
+    },
     pointsTitle: {
       en: "Institutional formats",
       tr: "Kurumsal formatlar",
@@ -53,8 +63,8 @@ export const audiencePages: Record<AudienceKey, AudiencePageContent> = {
       tr: "Kurumlar İçin Kültürel Deneyimler | The Asterion",
     },
     metaDescription: {
-      en: "The Asterion develops interactive archives, digital exhibitions, cultural memory walls and public experiences for museums and institutions.",
-      tr: "The Asterion; müzeler ve kurumlar için interaktif arşivler, dijital sergiler, kültürel hafıza duvarları ve kamusal deneyimler geliştirir.",
+      en: "The Asterion advises on and develops interactive archives, digital exhibitions, cultural memory walls and public experiences for museums and institutions.",
+      tr: "The Asterion; müzeler ve kurumlar için interaktif arşivler, dijital sergiler, kültürel hafıza duvarları ve kamusal deneyimler üzerine danışmanlık verir ve projeler geliştirir.",
     },
   },
   destinations: {
@@ -69,6 +79,14 @@ export const audiencePages: Record<AudienceKey, AudiencePageContent> = {
     body: {
       en: "The Asterion works with destinations, municipalities, tourism boards and cultural partners to connect place, memory and visitor engagement.",
       tr: "The Asterion; destinasyonlar, belediyeler, turizm kurulları ve kültürel paydaşlarla yer, hafıza ve ziyaretçi etkileşimini bir araya getirir.",
+    },
+    advisoryTitle: {
+      en: "Destination experience advisory",
+      tr: "Destinasyon deneyimi danışmanlığı",
+    },
+    advisoryBody: {
+      en: "Cultural positioning, visitor journey strategy and pilot planning for places seeking a distinct and internationally legible public experience.",
+      tr: "Kendine özgü ve uluslararası ölçekte anlaşılır bir kamusal deneyim geliştirmek isteyen yerler için kültürel konumlandırma, ziyaretçi yolculuğu stratejisi ve pilot planlama.",
     },
     pointsTitle: {
       en: "Destination formats",
@@ -93,8 +111,8 @@ export const audiencePages: Record<AudienceKey, AudiencePageContent> = {
       tr: "Destinasyonlar İçin İmmersif Kültürel Deneyimler | The Asterion",
     },
     metaDescription: {
-      en: "The Asterion creates immersive visitor journeys, interactive destination archives and digital heritage installations for destinations and cultural partners.",
-      tr: "The Asterion; destinasyonlar ve kültürel paydaşlar için immersif ziyaretçi yolculukları, interaktif destinasyon arşivleri ve dijital miras kurulumları geliştirir.",
+      en: "The Asterion advises on and creates immersive visitor journeys, interactive destination archives and digital heritage installations for destinations and cultural partners.",
+      tr: "The Asterion; destinasyonlar ve kültürel paydaşlar için immersif ziyaretçi yolculukları, interaktif destinasyon arşivleri ve dijital miras kurulumları üzerine danışmanlık verir ve projeler geliştirir.",
     },
   },
   learning: {
@@ -109,6 +127,14 @@ export const audiencePages: Record<AudienceKey, AudiencePageContent> = {
     body: {
       en: "The Asterion develops workshops, learning experiences and cultural technology labs that help students meet heritage, media and new tools through meaningful practice.",
       tr: "The Asterion; öğrencilerin miras, medya ve yeni araçlarla anlamlı pratikler üzerinden buluşmasını sağlayan atölyeler, öğrenme deneyimleri ve kültürel teknoloji laboratuvarları geliştirir.",
+    },
+    advisoryTitle: {
+      en: "Learning program advisory",
+      tr: "Öğrenme programı danışmanlığı",
+    },
+    advisoryBody: {
+      en: "Program framing, curriculum direction and pilot design for schools and institutions exploring culture through technology, making and participation.",
+      tr: "Kültürü teknoloji, üretim ve katılım yoluyla ele alan okullar ve kurumlar için program çerçevesi, müfredat yönlendirmesi ve pilot tasarımı.",
     },
     pointsTitle: {
       en: "Learning formats",
@@ -133,8 +159,8 @@ export const audiencePages: Record<AudienceKey, AudiencePageContent> = {
       tr: "Okullar İçin Kültürel Teknoloji Laboratuvarları | The Asterion",
     },
     metaDescription: {
-      en: "The Asterion develops cultural technology labs, XR learning experiences, AI and heritage workshops for schools and learning programs.",
-      tr: "The Asterion; okullar ve öğrenme programları için kültürel teknoloji laboratuvarları, XR öğrenme deneyimleri, AI ve miras atölyeleri geliştirir.",
+      en: "The Asterion advises on and develops cultural technology labs, XR learning experiences, AI and heritage workshops for schools and learning programs.",
+      tr: "The Asterion; okullar ve öğrenme programları için kültürel teknoloji laboratuvarları, XR öğrenme deneyimleri, yapay zeka ve miras atölyeleri üzerine danışmanlık verir ve programlar geliştirir.",
     },
   },
 };
