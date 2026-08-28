@@ -15,12 +15,12 @@ export const site = {
     tr: "Kültürel Bir Pratik",
   },
   statement: {
-    en: "Original worlds, cultural memory and experience.",
-    tr: "Özgün dünyalar, kültürel hafıza ve deneyim.",
+    en: "Cultural experiences for institutions, destinations and learning environments.",
+    tr: "Kurumlar, destinasyonlar ve öğrenme ortamları için kültürel deneyimler.",
   },
   support: {
-    en: "The Asterion is an independent cultural practice working across research, original worlds, cultural memory and experience. Production is one of the forms this practice may take.",
-    tr: "The Asterion; araştırma, özgün dünyalar, kültürel hafıza ve deneyim üzerine çalışan bağımsız bir pratiktir. Üretim, bu pratiğin aldığı biçimlerden biridir.",
+    en: "The Asterion is an independent cultural practice helping cultural institutions, destinations and learning programs turn heritage, memory and knowledge into meaningful public experiences.",
+    tr: "The Asterion; kültür kurumları, destinasyonlar ve öğrenme programlarının miras, hafıza ve bilgiyi anlamlı kamusal deneyimlere dönüştürmesine yardımcı olan bağımsız bir kültürel pratiktir.",
   },
   principle: {
     en: "Every form begins as a way of seeing.",
@@ -30,13 +30,13 @@ export const site = {
 
 export const metadataText = {
   en: {
-    title: "The Asterion - A Cultural Practice",
+    title: "The Asterion | Cultural Experiences for Institutions, Destinations and Learning",
     description:
-      "The Asterion is an independent cultural practice working across research, original worlds, cultural memory and experience.",
+      "The Asterion develops cultural experiences, interactive archives, Asterion Presence installations and visitor journeys for institutions, destinations and learning environments.",
   },
   tr: {
-    title: "The Asterion - Kültürel Bir Pratik",
+    title: "The Asterion | Kurumlar, Destinasyonlar ve Öğrenme İçin Kültürel Deneyimler",
     description:
-      "The Asterion; araştırma, özgün dünyalar, kültürel hafıza ve deneyim üzerine çalışan bağımsız bir pratiktir.",
+      "The Asterion; kurumlar, destinasyonlar ve öğrenme ortamları için kültürel deneyimler, interaktif arşivler, Asterion Presence kurulumları ve ziyaretçi yolculukları geliştirir.",
   },
 };

@@ -3,6 +3,9 @@ import type { Locale } from "./types";
 export type RouteKey =
   | "home"
   | "work"
+  | "institutions"
+  | "destinations"
+  | "learning"
   | "originals"
   | "production"
   | "studio"
@@ -14,6 +17,9 @@ export const routePaths: Record<Locale, Record<RouteKey, string>> = {
   en: {
     home: "/en",
     work: "/en/work",
+    institutions: "/en/for-institutions",
+    destinations: "/en/international-destinations",
+    learning: "/en/for-schools",
     originals: "/en/originals",
     production: "/en/capabilities",
     studio: "/en/studio",
@@ -24,6 +30,9 @@ export const routePaths: Record<Locale, Record<RouteKey, string>> = {
   tr: {
     home: "/tr",
     work: "/tr/isler",
+    institutions: "/tr/kurumlar-icin",
+    destinations: "/tr/uluslararasi-destinasyonlar",
+    learning: "/tr/okullar-icin",
     originals: "/tr/ozgun-projeler",
     production: "/tr/yetkinlikler",
     studio: "/tr/studyo",
@@ -37,6 +46,9 @@ export const navLabels: Record<Locale, Record<RouteKey, string>> = {
   en: {
     home: "The Asterion",
     work: "Work",
+    institutions: "Institutions",
+    destinations: "Destinations",
+    learning: "Learning",
     originals: "Originals",
     production: "Capabilities",
     studio: "Studio",
@@ -47,6 +59,9 @@ export const navLabels: Record<Locale, Record<RouteKey, string>> = {
   tr: {
     home: "The Asterion",
     work: "İşler",
+    institutions: "Kurumlar",
+    destinations: "Destinasyonlar",
+    learning: "Öğrenme",
     originals: "Özgün Projeler",
     production: "Yetkinlikler",
     studio: "Stüdyo",
@@ -58,14 +73,18 @@ export const navLabels: Record<Locale, Record<RouteKey, string>> = {
 
 export const navItems: RouteKey[] = [
   "work",
-  "originals",
+  "institutions",
+  "destinations",
+  "learning",
   "production",
   "studio",
-  "contact",
 ];
 
 export const footerNavItems: RouteKey[] = [
   "work",
+  "institutions",
+  "destinations",
+  "learning",
   "originals",
   "production",
   "studio",

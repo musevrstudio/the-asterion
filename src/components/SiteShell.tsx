@@ -35,7 +35,7 @@ const practiceLinks = {
 const footerCopy = {
   en: {
     descriptor: "A Cultural Practice",
-    support: "Research, original worlds, cultural memory and experience.",
+    support: "Cultural experiences for institutions, destinations and learning environments.",
     invitation: "What needs to take form?",
     rights: "Project titles, artworks, images, trademarks and institutional names remain the property of their respective rights holders.",
     references:
@@ -43,7 +43,7 @@ const footerCopy = {
   },
   tr: {
     descriptor: "Kültürel Bir Pratik",
-    support: "Araştırma, özgün dünyalar, kültürel hafıza ve deneyim.",
+    support: "Kurumlar, destinasyonlar ve öğrenme ortamları için kültürel deneyimler.",
     invitation: "Biçim alması gereken nedir?",
     rights: "Proje adları, eserler, görseller, ticari markalar ve kurum adları ilgili hak sahiplerine aittir.",
     references:
@@ -71,7 +71,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
             addressCountry: "TR",
           },
           description:
-            "An independent cultural practice working across research, original worlds, cultural memory and experience.",
+            "An independent cultural practice developing cultural experiences for institutions, destinations and learning environments.",
         }}
       />
       <a

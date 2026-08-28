@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { audiencePages, type AudienceKey } from "@/content/audiences";
 import { divisions } from "@/content/divisions";
 import { academicEngagements, academicIntro, chronology, futureNotes, journalIntro } from "@/content/journal";
 import { projectPath, routePaths } from "@/content/navigation";
@@ -65,6 +66,49 @@ export function OriginalsPage({ locale }: { locale: Locale }) {
           ) : (
             <Link href={projectPath(locale, original.slug)} className="lime-cta mt-8 inline-block px-5 py-3 text-sm" style={{ color: "#090a0c" }}>{locale === "en" ? "Explore NU.D38" : "NU.D38'i incele"}</Link>
           )}
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
+
+export function AudiencePage({ locale, audience }: { locale: Locale; audience: AudienceKey }) {
+  const content = audiencePages[audience];
+  const otherLocale = locale === "en" ? "tr" : "en";
+
+  return (
+    <SiteShell locale={locale} active={audience} alternateHref={routePaths[otherLocale][audience]}>
+      <PageHeader
+        locale={locale}
+        eyebrow={content.eyebrow[locale]}
+        title={content.title[locale]}
+        body={content.body[locale]}
+      />
+      <section className="page-wrap grid gap-10 pb-20 lg:grid-cols-[0.85fr_1.15fr]">
+        <aside className="border fine-rule p-7">
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">
+            {locale === "en" ? "Pilot logic" : "Pilot mantığı"}
+          </p>
+          <h2 className="mt-4 font-romie text-4xl leading-none text-[#f4f1ea]">{content.outcome[locale]}</h2>
+          <p className="mt-5 text-sm leading-7 text-[#a7a39b]">
+            {locale === "en"
+              ? "A pilot can be shaped as a compact prototype, visitor journey, archive interface, workshop or installation study before a larger public program."
+              : "Pilot; daha büyük bir kamusal programdan önce kompakt bir prototip, ziyaretçi yolculuğu, arşiv arayüzü, atölye veya kurulum çalışması olarak şekillenebilir."}
+          </p>
+          <Link href={routePaths[locale].contact} className="lime-cta mt-7 inline-block px-5 py-3 text-sm" style={{ color: "#090a0c" }}>
+            {content.cta[locale]}
+          </Link>
+        </aside>
+        <div>
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{content.pointsTitle[locale]}</p>
+          <div className="mt-6 grid gap-px border fine-rule">
+            {content.points.map((point, index) => (
+              <article key={point.en} className="grid grid-cols-[4rem_1fr] bg-[#111317]">
+                <span className="border-r fine-rule p-5 text-[#d7ff2f]">{String(index + 1).padStart(2, "0")}</span>
+                <h2 className="p-5 text-sm leading-7 text-[#e9e5dc]">{point[locale]}</h2>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </SiteShell>

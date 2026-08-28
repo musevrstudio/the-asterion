@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
+import { audienceOrder, audiencePages } from "@/content/audiences";
 import { divisions } from "@/content/divisions";
 import { projectPath, routePaths } from "@/content/navigation";
 import { homepageHistoryHighlights } from "@/content/journal";
@@ -83,6 +84,19 @@ const presence = {
   },
 };
 
+const audienceIntro = {
+  en: {
+    eyebrow: "Institutional Programs",
+    title: "Three ways to begin.",
+    body: "For upcoming conversations, The Asterion can frame a pilot around the institution, the place or the learning environment.",
+  },
+  tr: {
+    eyebrow: "Kurumsal Programlar",
+    title: "Başlamak için üç yol.",
+    body: "Yaklaşan görüşmeler için The Asterion; pilot çerçevesini kurum, yer veya öğrenme ortamı etrafında kurabilir.",
+  },
+};
+
 export function HomePage({ locale }: { locale: Locale }) {
   const featuredUrl = featuredProject.externalUrl ?? projectPath(locale, featuredProject.slug);
 
@@ -112,6 +126,35 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <p>{division.description[locale]}</p>
               </div>
             ))}
+          </div>
+        </div>
+        <div className="page-wrap relative z-10 border-t fine-rule py-10">
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+            <div>
+              <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{audienceIntro[locale].eyebrow}</p>
+              <h2 className="mt-4 font-romie text-5xl leading-none text-[#f4f1ea]">{audienceIntro[locale].title}</h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#a7a39b]">{audienceIntro[locale].body}</p>
+            </div>
+            <div className="grid gap-px border fine-rule md:grid-cols-3">
+              {audienceOrder.map((audience) => {
+                const content = audiencePages[audience];
+
+                return (
+                  <Link
+                    key={audience}
+                    href={routePaths[locale][audience]}
+                    className="group bg-[#111317] p-5 transition-colors hover:bg-[#171a20]"
+                  >
+                    <p className="text-xs uppercase tracking-[0.2em] text-[#d7ff2f]">{content.eyebrow[locale]}</p>
+                    <h3 className="mt-4 font-romie text-3xl leading-none text-[#f4f1ea]">{content.title[locale]}</h3>
+                    <p className="mt-4 text-sm leading-6 text-[#a7a39b]">{content.outcome[locale]}</p>
+                    <span className="mt-5 inline-block text-sm text-[#e9e5dc] underline decoration-[#d7ff2f] underline-offset-8">
+                      {content.cta[locale]}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
         <div id="archive-wall" className="page-wrap relative z-10 mt-12 border-t fine-rule pt-8">

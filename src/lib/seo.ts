@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { audiencePages } from "@/content/audiences";
 import { routePaths, type RouteKey, projectPath } from "@/content/navigation";
 import { metadataText, site } from "@/content/site";
 import type { Locale, Project } from "@/content/types";
@@ -11,6 +12,18 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
   work: {
     en: "Work | The Asterion",
     tr: "İşler | The Asterion",
+  },
+  institutions: {
+    en: audiencePages.institutions.metaTitle.en,
+    tr: audiencePages.institutions.metaTitle.tr,
+  },
+  destinations: {
+    en: audiencePages.destinations.metaTitle.en,
+    tr: audiencePages.destinations.metaTitle.tr,
+  },
+  learning: {
+    en: audiencePages.learning.metaTitle.en,
+    tr: audiencePages.learning.metaTitle.tr,
   },
   originals: {
     en: "Originals | The Asterion",
@@ -40,12 +53,24 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
 
 const pageDescriptions: Record<RouteKey, Record<Locale, string>> = {
   home: {
-    en: "The Asterion is an independent cultural practice working across research, original worlds, cultural memory, Archive Wall, Asterion Presence and experience.",
-    tr: "The Asterion; araştırma, özgün dünyalar, kültürel hafıza, Archive Wall, Asterion Presence ve deneyim üzerine çalışan bağımsız bir pratiktir.",
+    en: metadataText.en.description,
+    tr: metadataText.tr.description,
   },
   work: {
     en: metadataText.en.description,
     tr: metadataText.tr.description,
+  },
+  institutions: {
+    en: audiencePages.institutions.metaDescription.en,
+    tr: audiencePages.institutions.metaDescription.tr,
+  },
+  destinations: {
+    en: audiencePages.destinations.metaDescription.en,
+    tr: audiencePages.destinations.metaDescription.tr,
+  },
+  learning: {
+    en: audiencePages.learning.metaDescription.en,
+    tr: audiencePages.learning.metaDescription.tr,
   },
   originals: {
     en: metadataText.en.description,
