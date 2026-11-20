@@ -390,6 +390,18 @@ h3 {
   filter: saturate(0.96) contrast(1.04) brightness(0.96);
 }
 
+.presence-product-media {
+  width: 100%;
+  min-width: 0;
+}
+
+.presence-product-frame {
+  aspect-ratio: 0.8;
+  width: min(100%, 35rem);
+  margin-inline: auto;
+  isolation: isolate;
+}
+
 .story-principle-section {
   position: relative;
   overflow: hidden;

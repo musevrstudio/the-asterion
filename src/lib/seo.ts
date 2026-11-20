@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { audiencePages } from "@/content/audiences";
 import { routePaths, type RouteKey, projectPath } from "@/content/navigation";
 import { metadataText, site } from "@/content/site";
+import { presence } from "@/content/presence";
 import type { Locale, Project } from "@/content/types";
 
 const pageTitles: Record<RouteKey, Record<Locale, string>> = {
@@ -24,6 +25,10 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
   learning: {
     en: audiencePages.learning.metaTitle.en,
     tr: audiencePages.learning.metaTitle.tr,
+  },
+  presence: {
+    en: presence.metaTitle.en,
+    tr: presence.metaTitle.tr,
   },
   originals: {
     en: "Originals | The Asterion",
@@ -71,6 +76,10 @@ const pageDescriptions: Record<RouteKey, Record<Locale, string>> = {
   learning: {
     en: audiencePages.learning.metaDescription.en,
     tr: audiencePages.learning.metaDescription.tr,
+  },
+  presence: {
+    en: presence.metaDescription.en,
+    tr: presence.metaDescription.tr,
   },
   originals: {
     en: metadataText.en.description,

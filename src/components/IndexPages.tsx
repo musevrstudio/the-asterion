@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { audiencePages, type AudienceKey } from "@/content/audiences";
 import { divisions } from "@/content/divisions";
 import { academicEngagements, academicIntro, chronology, futureNotes, journalIntro } from "@/content/journal";
 import { projectPath, routePaths } from "@/content/navigation";
 import { projects } from "@/content/projects";
+import { presence } from "@/content/presence";
 import { site } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { MediaBlock } from "./MediaBlock";
@@ -127,8 +129,137 @@ export function AudiencePage({ locale, audience }: { locale: Locale; audience: A
   );
 }
 
+export function PresencePage({ locale }: { locale: Locale }) {
+  const otherLocale = locale === "en" ? "tr" : "en";
+  const deliveryScope = locale === "en"
+    ? ["Creative and curatorial direction", "Character, performance and narrative production", "Architectural enclosure and hardware integration", "Testing, calibration and operational handover"]
+    : ["Yaratıcı ve küratöryel yönetim", "Karakter, performans ve anlatı üretimi", "Mimari ünite ve donanım entegrasyonu", "Test, kalibrasyon ve operasyonel devir"];
+
+  return (
+    <SiteShell locale={locale} active="presence" alternateHref={routePaths[otherLocale].presence}>
+      <section className="page-wrap grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div>
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">
+            {presence.name} / {presence.eyebrow[locale]}
+          </p>
+          <h1 className="mt-6 max-w-4xl text-balance font-romie text-[clamp(3.6rem,7.3vw,7rem)] leading-[0.91] text-[#f4f1ea]">
+            {presence.headline[locale]}
+          </h1>
+          <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-[#b9b5ad]">{presence.intro[locale]}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href={routePaths[locale].contact} className="lime-cta px-5 py-3 text-sm" style={{ color: "#090a0c" }}>
+              {presence.contactCta[locale]}
+            </Link>
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent("Asterion Presence")}`}
+              className="border fine-rule px-5 py-3 text-sm text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]"
+            >
+              {site.email}
+            </a>
+          </div>
+        </div>
+        <figure className="presence-product-media">
+          <div className="presence-product-frame relative overflow-hidden">
+            <Image
+              src="/media/asterion-presence-v3.png"
+              alt={presence.alt[locale]}
+              fill
+              priority
+              className="object-contain"
+              sizes="(min-width: 1024px) 42vw, calc(100vw - 3rem)"
+            />
+          </div>
+          <figcaption className="media-caption"><span>{presence.caption[locale]}</span></figcaption>
+        </figure>
+      </section>
+
+      <section className="border-y fine-rule bg-[#111317]">
+        <div className="page-wrap grid gap-px lg:grid-cols-2">
+          {[presence.encounter, presence.setting].map((section) => (
+            <article key={section.title.en} className="py-12 lg:px-10 lg:first:border-r lg:first:border-[#e9e5dc]/[0.18]">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{section.title[locale]}</p>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-[#e9e5dc]">{section.body[locale]}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="page-wrap py-20">
+        <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "The craft" : "Yaratıcı üretim"}</p>
+        <h2 className="mt-5 max-w-4xl font-romie text-[clamp(3rem,6vw,5.8rem)] leading-[0.94] text-[#f4f1ea]">
+          {locale === "en" ? "Crafted with precision. Made to resonate." : "Hassasiyetle üretilir. İz bırakmak için tasarlanır."}
+        </h2>
+        <div className="mt-12 grid gap-px border fine-rule md:grid-cols-2">
+          {presence.craft.map((item, index) => (
+            <article key={item.title.en} className="bg-[#111317] p-7 sm:p-9">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#d7ff2f]">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="mt-4 font-romie text-4xl leading-none text-[#f4f1ea]">{item.title[locale]}</h3>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#a7a39b]">{item.body[locale]}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y fine-rule">
+        <div className="page-wrap grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Institutional integrity" : "Kurumsal doğruluk"}</p>
+            <h2 className="mt-5 max-w-3xl font-romie text-5xl leading-none text-[#f4f1ea]">{presence.integrity.title[locale]}</h2>
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-[#a7a39b]">{presence.integrity.body[locale]}</p>
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Designed for" : "Kullanım alanları"}</p>
+            <ul className="mt-6 border-t fine-rule">
+              {presence.contexts[locale].map((context) => (
+                <li key={context} className="border-b fine-rule py-4 text-sm text-[#e9e5dc]">{context}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-wrap grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{locale === "en" ? "Integrated delivery" : "Bütünleşik teslim"}</p>
+          <h2 className="mt-5 font-romie text-5xl leading-none text-[#f4f1ea]">{presence.delivery.title[locale]}</h2>
+          <p className="mt-6 text-sm leading-7 text-[#a7a39b]">{presence.delivery.body[locale]}</p>
+        </div>
+        <ol className="grid gap-px border fine-rule sm:grid-cols-2">
+          {deliveryScope.map((item, index) => (
+            <li key={item} className="bg-[#111317] p-6">
+              <span className="text-xs text-[#d7ff2f]">{String(index + 1).padStart(2, "0")}</span>
+              <p className="mt-4 text-sm leading-6 text-[#e9e5dc]">{item}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-[#4b00ff] py-16">
+        <div className="page-wrap grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{presence.name}</p>
+            <h2 className="mt-5 max-w-4xl font-romie text-[clamp(3rem,6vw,5.7rem)] leading-[0.94] text-white">{presence.closing.title[locale]}</h2>
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-white/80">{presence.closing.body[locale]}</p>
+          </div>
+          <Link href={routePaths[locale].contact} className="lime-cta justify-self-start px-5 py-3 text-sm lg:justify-self-end" style={{ color: "#090a0c" }}>
+            {presence.contactCta[locale]}
+          </Link>
+        </div>
+      </section>
+
+      <section className="page-wrap py-8">
+        <p className="max-w-5xl text-xs leading-6 text-[#77746e]">{presence.technicalNote[locale]}</p>
+      </section>
+    </SiteShell>
+  );
+}
+
 export function ProductionPage({ locale }: { locale: Locale }) {
-  const practices = [
+  const practices: Array<{
+    title: Record<Locale, string>;
+    body: Record<Locale, string>;
+    href?: string;
+  }> = [
     {
       title: { en: "Institutional Advisory", tr: "Kurumsal Danışmanlık" },
       body: {
@@ -170,6 +301,7 @@ export function ProductionPage({ locale }: { locale: Locale }) {
         en: "Life-scale digital figures for museums, exhibitions, brands and public spaces, shaped through research, character direction, performance, system integration and installation.",
         tr: "Müzeler, sergiler, markalar ve kamusal alanlar için araştırma, karakter yönetimi, performans, sistem entegrasyonu ve kurulumla şekillenen insan ölçeğinde dijital figürler.",
       },
+      href: routePaths[locale].presence,
     },
     {
       title: { en: "Visual Systems", tr: "Görsel Sistemler" },
@@ -200,6 +332,11 @@ export function ProductionPage({ locale }: { locale: Locale }) {
           <article key={practice.title.en} className="bg-[#111317] p-7">
             <h2 className="font-romie text-4xl text-[#f4f1ea]">{practice.title[locale]}</h2>
             <p className="mt-5 text-sm leading-7 text-[#a7a39b]">{practice.body[locale]}</p>
+            {practice.href ? (
+              <Link href={practice.href} className="mt-6 inline-block text-sm text-[#e9e5dc] underline decoration-[#d7ff2f] underline-offset-8">
+                {locale === "en" ? "Explore Asterion Presence" : "Asterion Presence'ı keşfedin"}
+              </Link>
+            ) : null}
           </article>
         ))}
       </section>

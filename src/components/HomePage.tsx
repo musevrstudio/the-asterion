@@ -3,6 +3,7 @@ import Image from "next/image";
 import { audienceOrder, audiencePages } from "@/content/audiences";
 import { divisions } from "@/content/divisions";
 import { projectPath, routePaths } from "@/content/navigation";
+import { presence } from "@/content/presence";
 import { homepageHistoryHighlights } from "@/content/journal";
 import { featuredProject, selectedProjects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -58,30 +59,6 @@ const archiveWall = {
 const homeEyebrow = {
   en: "A Cultural Practice",
   tr: "ARAŞTIRMA · KÜLTÜREL HAFIZA · DENEYİM",
-};
-
-const presence = {
-  title: "Asterion Presence",
-  headline: {
-    en: "Give memory a human presence.",
-    tr: "Hafızaya insan ölçeğinde bir varlık kazandırın.",
-  },
-  body: {
-    en: "Life-scale digital figures for museums, exhibitions, brands and public spaces, shaped through research, character direction, performance, system integration and installation.",
-    tr: "Müzeler, sergiler, markalar ve kamusal alanlar için araştırma, karakter yönetimi, performans, sistem entegrasyonu ve kurulumla şekillenen insan ölçeğinde dijital figürler.",
-  },
-  tags: {
-    en: ["Digital Hologram", "Character Direction", "Installation"],
-    tr: ["Dijital Hologram", "Karakter Yönetimi", "Kurulum"],
-  },
-  cta: {
-    en: "Develop a Presence",
-    tr: "Bir Presence Geliştirelim",
-  },
-  alt: {
-    en: "Asterion Presence life-scale digital hologram display",
-    tr: "Asterion Presence insan ölçeğinde dijital hologram ünitesi",
-  },
 };
 
 const audienceIntro = {
@@ -193,11 +170,13 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           <div id="asterion-presence" className="presence-feature grid gap-10 border-t fine-rule py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div className="presence-copy">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">{presence.title}</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-[#d7ff2f]">
+                {presence.name} / {presence.eyebrow[locale]}
+              </p>
               <h2 className="mt-5 max-w-3xl font-romie text-[clamp(3rem,5.2vw,5.6rem)] leading-[0.94] text-[#f4f1ea]">
-                {presence.headline[locale]}
+                {presence.homeHeadline[locale]}
               </h2>
-              <p className="mt-6 max-w-2xl text-sm leading-7 text-[#a7a39b]">{presence.body[locale]}</p>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-[#a7a39b]">{presence.homeBody[locale]}</p>
               <div className="mt-7 flex flex-wrap gap-2">
                 {presence.tags[locale].map((tag) => (
                   <span key={tag} className="border fine-rule px-3 py-2 text-xs text-[#a7a39b]">
@@ -205,9 +184,14 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </span>
                 ))}
               </div>
-              <Link href={routePaths[locale].contact} className="lime-cta mt-8 inline-block px-5 py-3 text-sm" style={{ color: "#090a0c" }}>
-                {presence.cta[locale]}
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href={routePaths[locale].presence} className="lime-cta inline-block px-5 py-3 text-sm" style={{ color: "#090a0c" }}>
+                  {presence.homeCta[locale]}
+                </Link>
+                <Link href={routePaths[locale].contact} className="border fine-rule px-5 py-3 text-sm text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]">
+                  {presence.contactCta[locale]}
+                </Link>
+              </div>
             </div>
             <figure className="presence-media">
               <div className="presence-frame relative overflow-hidden">
@@ -220,7 +204,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 />
               </div>
               <figcaption className="media-caption">
-                <span>{locale === "en" ? "Asterion Presence / life-scale digital hologram" : "Asterion Presence / insan ölçeğinde dijital hologram"}</span>
+                <span>{presence.caption[locale]}</span>
               </figcaption>
             </figure>
           </div>
