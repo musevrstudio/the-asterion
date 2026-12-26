@@ -8,6 +8,7 @@ export type RouteKey =
   | "learning"
   | "presence"
   | "originals"
+  | "agora"
   | "production"
   | "studio"
   | "journal"
@@ -23,6 +24,7 @@ export const routePaths: Record<Locale, Record<RouteKey, string>> = {
     learning: "/en/for-schools",
     presence: "/en/asterion-presence",
     originals: "/en/originals",
+    agora: "/en/experiences/agora",
     production: "/en/capabilities",
     studio: "/en/studio",
     journal: "/en/journal",
@@ -37,6 +39,7 @@ export const routePaths: Record<Locale, Record<RouteKey, string>> = {
     learning: "/tr/okullar-icin",
     presence: "/tr/asterion-presence",
     originals: "/tr/ozgun-projeler",
+    agora: "/tr/deneyimler/agora",
     production: "/tr/yetkinlikler",
     studio: "/tr/studyo",
     journal: "/tr/notlar",
@@ -54,6 +57,7 @@ export const navLabels: Record<Locale, Record<RouteKey, string>> = {
     learning: "Learning",
     presence: "Asterion Presence",
     originals: "Originals",
+    agora: "AGORA",
     production: "Capabilities",
     studio: "Studio",
     journal: "Journal",
@@ -68,6 +72,7 @@ export const navLabels: Record<Locale, Record<RouteKey, string>> = {
     learning: "Öğrenme",
     presence: "Asterion Presence",
     originals: "Özgün Projeler",
+    agora: "AGORA",
     production: "Yetkinlikler",
     studio: "Stüdyo",
     journal: "Notlar",
@@ -92,6 +97,7 @@ export const footerNavItems: RouteKey[] = [
   "learning",
   "presence",
   "originals",
+  "agora",
   "production",
   "studio",
   "journal",

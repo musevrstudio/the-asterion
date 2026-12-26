@@ -43,8 +43,8 @@ const footerCopy = {
   },
   tr: {
     descriptor: "Kültürel Bir Pratik",
-    support: "Kurumlar, destinasyonlar ve öğrenme ortamları için kültürel deneyimler.",
-    invitation: "Biçim alması gereken nedir?",
+    support: "Müzeler, kültür kurumları, tarihî mekânlar ve eğitim programları için deneyimler tasarlıyoruz.",
+    invitation: "Aklınızda bir fikir mi var?",
     rights: "Proje adları, eserler, görseller, ticari markalar ve kurum adları ilgili hak sahiplerine aittir.",
     references:
       "Tarihsel referanslar ve geçmiş prodüksiyon kredileri yalnızca geçmiş proje bağlamını ifade eder; açıkça belirtilmediği sürece güncel onay, ortaklık veya kurumsal ilişki anlamına gelmez.",
@@ -62,6 +62,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
         data={{
           "@context": "https://schema.org",
           "@type": "Organization",
+          "@id": `${site.url}/#organization`,
           name: "The Asterion",
           url: site.url,
           email: site.email,
@@ -104,7 +105,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
               href={routePaths[locale].contact}
               className="border-b border-[#d7ff2f]/70 pb-1 text-sm text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]"
             >
-              {locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}
+              {locale === "en" ? "Begin a Conversation" : "Bize yazın"}
             </Link>
             <Link
               href={alternateHref ?? routePaths[otherLocale][active]}
@@ -132,7 +133,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
                 </Link>
               ))}
               <Link href={routePaths[locale].contact} className="px-3 py-3 text-sm text-[#d7ff2f]">
-                {locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}
+                {locale === "en" ? "Begin a Conversation" : "Bize yazın"}
               </Link>
               <Link href={alternateHref ?? routePaths[otherLocale][active]} className="px-3 py-3 text-sm text-[#d7ff2f]">
                 {otherLocale.toUpperCase()}
@@ -185,7 +186,7 @@ export function SiteShell({ locale, active, alternateHref, children }: SiteShell
             <div className="max-w-[30rem]">
               <p className="font-romie text-[2rem] leading-[1.05] text-[#f4f1ea] sm:text-[2.35rem] lg:text-[2.5rem]">{footerText.invitation}</p>
               <Link href={routePaths[locale].contact} className="mt-5 inline-block border-b border-[#d7ff2f] pb-1 text-sm text-[#e9e5dc]">
-                {locale === "en" ? "Start a Conversation" : "Görüşmeyi Başlat"}
+                {locale === "en" ? "Start a Conversation" : "Bize yazın"}
               </Link>
             </div>
             <div className="grid max-w-2xl gap-2 text-left text-xs leading-6 text-[#858891] lg:justify-self-end">

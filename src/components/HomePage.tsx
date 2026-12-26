@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
+import { AgoraFeature } from "./AgoraFeature";
 import { audienceOrder, audiencePages } from "@/content/audiences";
 import { divisions } from "@/content/divisions";
 import { projectPath, routePaths } from "@/content/navigation";
@@ -92,7 +93,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 {locale === "en" ? "Explore the Work" : "İşleri İncele"}
               </Link>
               <Link href={routePaths[locale].contact} className="border fine-rule px-5 py-3 text-sm text-[#e9e5dc]">
-                {locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}
+                {locale === "en" ? "Begin a Conversation" : "Bize yazın"}
               </Link>
             </div>
           </div>
@@ -250,10 +251,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         <MediaBlock media={featuredProject.heroMedia} locale={locale} className="min-h-[32rem]" label={locale === "en" ? "NU.D38 / Original / Ongoing" : "NU.D38 / Özgün / Devam Eden"} />
       </section>
 
+      <AgoraFeature locale={locale} />
+
       <section className="border-y fine-rule bg-[#0d0f12] py-20">
         <div className="page-wrap">
           <h2 className="font-romie text-5xl text-[#f4f1ea]">
-            {locale === "en" ? "A practice can take more than one form." : "Bir pratik birden fazla biçim alabilir."}
+            {locale === "en" ? "A practice can take more than one form." : "Çalışma alanlarımız"}
           </h2>
           <div className="mt-10 grid gap-px overflow-hidden border fine-rule md:grid-cols-2 lg:grid-cols-4">
             {practice[locale].map(([title, body]) => (
@@ -302,12 +305,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="page-wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <h2 className="font-romie text-5xl text-[#f4f1ea]">
-              {locale === "en" ? "From research to public form." : "Araştırmadan kamusal biçime."}
+              {locale === "en" ? "From research to public form." : "Araştırmadan izleyiciye"}
             </h2>
             <p className="mt-6 text-sm leading-7 text-[#a7a39b]">
               {locale === "en"
                 ? "The practice connects research, writing, visual development, direction, production and technology. Each work is built around the form its subject requires."
-                : "Pratik; araştırmayı, yazımı, görsel geliştirmeyi, yönetimi, prodüksiyonu ve teknolojiyi birbirine bağlar. Her iş, konusunun gerektirdiği biçim çevresinde kurulur."}
+                : "Önce konuyu araştırır, sonra onu nasıl anlatacağımıza karar veririz. Bir arşiv, bir film ya da bir sergi, o araştırmanın vardığı yer olabilir."}
             </p>
           </div>
           <ol className="grid gap-px border fine-rule">
@@ -350,15 +353,15 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <div>
               <h2 className="text-xl text-[#e9e5dc]">
-                {locale === "en" ? "What are you trying to give form to?" : "Neye biçim vermeye çalışıyorsunuz?"}
+                {locale === "en" ? "What are you trying to give form to?" : "Birlikte ne yapabiliriz?"}
               </h2>
               <p className="mt-4 text-sm leading-7 text-[#a7a39b]">
                 {locale === "en"
                   ? "Talk to us about a research direction, archive, cultural subject, original world or public experience in development."
-                  : "Geliştirme sürecindeki araştırma yönünü, arşivi, kültürel konuyu, özgün dünyayı veya kamusal deneyimi bizimle paylaşın."}
+                  : "Üzerinde çalıştığınız bir konuyu, açmak istediğiniz bir arşivi ya da henüz tasarı hâlindeki bir projeyi bizimle paylaşın."}
               </p>
               <Link href={routePaths[locale].contact} className="paper-cta mt-6 inline-block px-5 py-3 text-sm" style={{ color: "#090a0c" }}>
-                {locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}
+                {locale === "en" ? "Begin a Conversation" : "Bize yazın"}
               </Link>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { agora } from "@/content/agora";
 import { audiencePages } from "@/content/audiences";
 import { routePaths, type RouteKey, projectPath } from "@/content/navigation";
 import { metadataText, site } from "@/content/site";
@@ -34,6 +35,7 @@ const pageTitles: Record<RouteKey, Record<Locale, string>> = {
     en: "Originals | The Asterion",
     tr: "Özgün Projeler | The Asterion",
   },
+  agora: agora.metaTitle,
   production: {
     en: "Capabilities | The Asterion",
     tr: "Yetkinlikler | The Asterion",
@@ -85,6 +87,7 @@ const pageDescriptions: Record<RouteKey, Record<Locale, string>> = {
     en: metadataText.en.description,
     tr: metadataText.tr.description,
   },
+  agora: agora.metaDescription,
   production: {
     en: "Capabilities across research, archive interpretation, cultural experience, Asterion Presence, spatial media, film and visual systems.",
     tr: "Araştırma, arşiv yorumlama, kültürel deneyim, Asterion Presence, mekansal medya, film ve görsel sistemler alanlarında yetkinlikler.",
@@ -136,6 +139,25 @@ export function pageMetadata(locale: Locale, routeKey: RouteKey): Metadata {
       title: pageTitles[routeKey][locale],
       description,
     },
+  };
+}
+
+export function agoraMetadata(locale: Locale): Metadata {
+  const metadata = pageMetadata(locale, "agora");
+  const title = agora.socialTitle[locale];
+  const description = agora.socialDescription[locale];
+  const image = `${site.url}${agora.image.social}`;
+  const alt = agora.image.alt[locale];
+
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      title,
+      description,
+      images: [{ url: image, width: 1200, height: 630, alt }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image, alt }] },
   };
 }
 

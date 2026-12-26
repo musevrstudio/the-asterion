@@ -8,6 +8,7 @@ import { projects } from "@/content/projects";
 import { presence } from "@/content/presence";
 import { site } from "@/content/site";
 import type { Locale } from "@/content/types";
+import { AgoraFeature } from "./AgoraFeature";
 import { MediaBlock } from "./MediaBlock";
 import { SiteShell } from "./SiteShell";
 
@@ -70,6 +71,7 @@ export function OriginalsPage({ locale }: { locale: Locale }) {
           )}
         </div>
       </section>
+      <AgoraFeature locale={locale} />
     </SiteShell>
   );
 }
@@ -125,6 +127,7 @@ export function AudiencePage({ locale, audience }: { locale: Locale; audience: A
           </Link>
         </div>
       </section>
+      {audience === "institutions" ? <AgoraFeature locale={locale} /> : null}
     </SiteShell>
   );
 }
@@ -408,8 +411,8 @@ export function ContactPage({ locale }: { locale: Locale }) {
   const projectTypes = locale === "en" ? ["Institutional Advisory", "Original World", "Research Direction", "Archive or Memory Work", "Museum or Exhibition", "Cultural Experience", "Film or Documentary", "Asterion Presence", "Archive Wall", "Other"] : ["Kurumsal Danışmanlık", "Özgün Dünya", "Araştırma Yönü", "Arşiv veya Hafıza Çalışması", "Müze veya Sergi", "Kültürel Deneyim", "Film veya Belgesel", "Asterion Presence", "Archive Wall", "Diğer"];
   return (
     <SiteShell locale={locale} active="contact" alternateHref={routePaths[locale === "en" ? "tr" : "en"].contact}>
-      <PageHeader locale={locale} eyebrow={locale === "en" ? "Contact" : "İletişim"} title={locale === "en" ? "Begin with what needs to take form." : "Biçim alması gereken yerden başlayalım."} body={locale === "en" ? "For advisory, research directions, archives, cultural subjects, original worlds and public experiences, write with the first contours of the work." : "Danışmanlık, araştırma yönleri, arşivler, kültürel konular, özgün dünyalar ve kamusal deneyimler için işin ilk çerçevesiyle bize yazabilirsiniz."} />
-      <section className="page-wrap grid gap-10 pb-20 lg:grid-cols-[0.75fr_1.25fr]"><div className="text-sm leading-7 text-[#a7a39b]"><p><a href={"mailto:" + site.email} className="text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]">{site.email}</a></p><p><a href="tel:+905323902000" className="transition-colors hover:text-[#e9e5dc]">{site.phone}</a></p><p>{site.location[locale]}</p></div><form className="grid gap-4" action={"mailto:" + site.email} method="post"><Input label={locale === "en" ? "Name" : "Ad"} /><Input label={locale === "en" ? "Institution or Company" : "Kurum veya Şirket"} /><Input label="Email" type="email" /><label className="grid gap-2 text-sm text-[#a7a39b]">{locale === "en" ? "Work Type" : "İş Türü"}<select className="border fine-rule bg-[#111317] px-4 py-3 text-[#e9e5dc]">{projectTypes.map((type) => (<option key={type}>{type}</option>))}</select></label><Input label={locale === "en" ? "Stage" : "Aşama"} /><Input label={locale === "en" ? "Estimated Timeline" : "Tahmini Zamanlama"} /><Input label={locale === "en" ? "Estimated Budget Range" : "Tahmini Bütçe Aralığı"} /><label className="grid gap-2 text-sm text-[#a7a39b]">{locale === "en" ? "Message" : "Mesaj"}<textarea className="min-h-40 border fine-rule bg-[#111317] px-4 py-3 text-[#e9e5dc]" /></label><Input label={locale === "en" ? "Reference Link" : "Referans Link"} /><button className="lime-cta justify-self-start px-5 py-3 text-sm" style={{ color: "#090a0c" }} type="submit">{locale === "en" ? "Begin a Conversation" : "Bir Görüşme Başlat"}</button></form></section>
+      <PageHeader locale={locale} eyebrow={locale === "en" ? "Contact" : "İletişim"} title={locale === "en" ? "Begin with what needs to take form." : "Bir fikirle başlayalım."} body={locale === "en" ? "For advisory, research directions, archives, cultural subjects, original worlds and public experiences, write with the first contours of the work." : "Üzerinde düşündüğünüz bir sergi, ziyaretçilere açmak istediğiniz bir arşiv ya da yeni bir proje için bize yazın. Konuyu ve aklınızdakileri birkaç cümleyle anlatmanız yeterli."} />
+      <section className="page-wrap grid gap-10 pb-20 lg:grid-cols-[0.75fr_1.25fr]"><div className="text-sm leading-7 text-[#a7a39b]"><p><a href={"mailto:" + site.email} className="text-[#e9e5dc] transition-colors hover:text-[#d7ff2f]">{site.email}</a></p><p><a href="tel:+905323902000" className="transition-colors hover:text-[#e9e5dc]">{site.phone}</a></p><p>{site.location[locale]}</p></div><form className="grid gap-4" action={"mailto:" + site.email} method="post"><Input label={locale === "en" ? "Name" : "Adınız"} /><Input label={locale === "en" ? "Institution or Company" : "Kurumunuz"} /><Input label={locale === "en" ? "Email" : "E-posta"} type="email" /><label className="grid gap-2 text-sm text-[#a7a39b]">{locale === "en" ? "Work Type" : "Proje türü"}<select className="border fine-rule bg-[#111317] px-4 py-3 text-[#e9e5dc]">{projectTypes.map((type) => (<option key={type}>{type}</option>))}</select></label><Input label={locale === "en" ? "Stage" : "Aşama"} /><Input label={locale === "en" ? "Estimated Timeline" : "Öngörülen takvim"} /><Input label={locale === "en" ? "Estimated Budget Range" : "Öngörülen bütçe"} /><label className="grid gap-2 text-sm text-[#a7a39b]">{locale === "en" ? "Message" : "Mesaj"}<textarea className="min-h-40 border fine-rule bg-[#111317] px-4 py-3 text-[#e9e5dc]" /></label><Input label={locale === "en" ? "Reference Link" : "İlgili bağlantı"} /><button className="lime-cta justify-self-start px-5 py-3 text-sm" style={{ color: "#090a0c" }} type="submit">{locale === "en" ? "Begin a Conversation" : "E-posta taslağını aç"}</button></form></section>
     </SiteShell>
   );
 }

@@ -8,7 +8,7 @@ export const site = {
   phone: "+90 532 390 20 00",
   location: {
     en: "Istanbul, Turkiye - working internationally",
-    tr: "İstanbul, Türkiye - uluslararası ölçekte çalışır",
+    tr: "İstanbul, Türkiye · Uluslararası iş birlikleri",
   },
   descriptor: {
     en: "A Cultural Practice",
@@ -20,7 +20,7 @@ export const site = {
   },
   support: {
     en: "The Asterion is an independent cultural practice helping cultural institutions, destinations and learning programs turn heritage, memory and knowledge into meaningful public experiences.",
-    tr: "The Asterion; kültür kurumları, destinasyonlar ve öğrenme programlarının miras, hafıza ve bilgiyi anlamlı kamusal deneyimlere dönüştürmesine yardımcı olan bağımsız bir kültürel pratiktir.",
+    tr: "The Asterion bağımsız bir kültür oluşumu. Müzeler, tarihî mekânlar ve eğitim programları için arşivleri, koleksiyonları ve yerel hafızayı ziyaretçilerle buluşturan deneyimler tasarlıyoruz.",
   },
   principle: {
     en: "Every form begins as a way of seeing.",
